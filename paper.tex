@@ -1,0 +1,696 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage[left=27mm,right=27mm,top=24mm,bottom=24mm,headheight=15pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs,xcolor,fancyhdr}
+\usepackage{fontspec}
+\setmainfont{texgyrepagella-regular.otf}[BoldFont=texgyrepagella-bold.otf,ItalicFont=texgyrepagella-italic.otf,BoldItalicFont=texgyrepagella-bolditalic.otf]
+\usepackage{unicode-math}
+\setmathfont{texgyrepagella-math.otf}
+\definecolor{ink}{HTML}{182E42}
+\definecolor{sea}{HTML}{006355}
+\usepackage[colorlinks=true,urlcolor=sea,linkcolor=sea,citecolor=sea]{hyperref}
+\hypersetup{pdftitle={Residual degrees in tetrahedron packings},pdfauthor={Javi Lopez}}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{7pt}
+\linespread{1.12}
+\setlength{\emergencystretch}{2em}
+\newcommand{\repo}{\href{https://github.com/Javilop/erdos-719-rotational-design}{\texttt{github.com/Javilop/erdos-719-rotational-design}}}
+\newcommand{\heading}[1]{\par\noindent{\color{sea}\bfseries #1}\enspace}
+\newcommand{\sect}[2]{\par\medskip{\color{sea}\large\bfseries #1\quad #2}\par\nopagebreak\smallskip}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{sea}\textsc{Erdős Problem 719}}
+\fancyhead[R]{\small\color{ink}Residual degrees in packings}
+\fancyfoot[L]{\small\color{ink}Javi Lopez\quad /\quad 19 December 2026}
+\fancyfoot[R]{\small\color{ink}\thepage}
+\renewcommand{\headrulewidth}{0.35pt}
+\clubpenalty=10000\widowpenalty=10000\raggedbottom
+\newcommand{\ex}{\operatorname{ex}}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\FF}{\mathcal F}
+\newcommand{\BB}{\mathcal B}
+\newcommand{\hole}{\mathcal D}
+\newcommand{\db}[2]{\binom{#1}{#2}}
+\begin{document}
+{\fontsize{21}{26}\selectfont\bfseries\color{ink}
+Residual degrees in tetrahedron packings\par}
+\vspace{2mm}
+{\large Javi Lopez}\hfill 19 December 2026\par
+\medskip
+
+\heading{Abstract}
+We prove the rank-three Erdős–Sauer decomposition bound on
+twenty-two through twenty-four points. The key packing estimate
+uses the changes of degree in the family remaining after a random
+Steiner sample. A transfer between adjacent sets makes the
+resulting bound depend only on the four face degrees of each
+set. We combine it with local incidence counts and integer
+certificates.
+
+\sect{1}{The result}
+
+Write $T_n$ for the largest size of a family of triples on $n$
+points containing no tetrahedron. Here a tetrahedron consists
+of the four triples on a four-set. In a family $\HH$ a packing
+is a collection of tetrahedra in which no triple occurs twice.
+
+\heading{Theorem}
+\emph{If $\HH$ has $h$ triples on $22\le n\le24$ points and its
+largest packing has size $m$, then}
+\[
+                         h-3m\le T_n.
+\]
+The $m$ tetrahedra together with the $h-4m$ remaining
+triples form a partition into $h-3m$ complete three-graphs.
+Together with~\cite[Theorem 1]{squares}, this gives the
+rank-three bound in Erdős Problem~719~\cite{er} through order
+twenty-four.
+
+We use lower bounds for the increments of $T_n$, without
+assuming its exact values. Our packing estimate in Sections
+4--7 applies to arbitrary families of four-sets. The final
+certificate argument concerns the family of tetrahedra of $\HH$.
+
+\heading{Materials}
+The article, integer certificates and code are at
+\begin{center}\repo.\end{center}
+
+\newpage
+\sect{2}{Degree bounds}
+
+The cyclic construction in~\cite[Section 2]{squares} gives
+$T_{21}\ge C_{21}=784$ and the lower bounds $T_n\ge C_n$ below. We use
+the complement-link
+inequality proved there in the argument for Lemma 2. To recall it,
+if $v=n-1$ and
+\[
+  T_n-T_v\le\delta<\db{v-1}2,\qquad
+  t=T_v,\qquad z=\db v3-t ,
+\]
+write $e_x$ for the vertex degrees of an extremal tetrahedron-free
+family on $v$ points and $t_p$ for the numbers of missing triples
+through its pairs. Then $\ell_x=\delta-2-e_x\ge0$ and
+\[
+ 2\sum_p\db{t_p}2 -6(v-2)z+6\db v4+
+     \sum_x\frac{4(\binom{v-1}2-\delta+2+\ell_x)^2}
+                  {(v-1)(1+\ell_x)}
+ \ \le\ 0 .
+\]
+This follows by cloning a vertex, adding triples on the two
+copies and a clique in the complement of its link, and counting
+triangles in those complementary graphs.
+
+Set $\delta=\Delta_n-1$, with $\Delta_n$ as below. The range
+for the integer $t$ is
+\[
+    \max(C_v,C_n-\delta)\le t\le v(\delta-2)/3.
+\]
+Each sum is bounded below by balancing its arguments, since the
+summands are convex. Use $\binom v2$ entries of total $3z$ and
+$v$ entries of total $v(\delta-2)-3t$, respectively.
+The column $J$ gives the minimum of the resulting lower bounds
+on the left side over this range, rounded down.
+\begin{center}
+\begin{tabular}{@{}rrrrrrr@{}}
+\toprule
+$n$ & $C_n$ & $\Delta_n$ & $t$ & $J$ & $A_n$ & $D_n$\\
+\midrule
+$22$&$903$&$116$&$788\text{--}791$&$4831$&$71$&$636$\\
+$23$&$1036$&$127$&$\varnothing$&$\text{--}$&$81$&$734$\\
+$24$&$1184$&$140$&$1045\text{--}1050$&$2659$&$90$&$839$\\
+\bottomrule
+\end{tabular}
+\end{center}
+Thus $T_n-T_{n-1}\ge\Delta_n$ in every case. The last two
+columns give $A_n=\binom{n-1}2-\Delta_n-23$ and
+$D_n=\binom n3-C_n-1$.
+
+\newpage
+Suppose the theorem fails. Take the first failing order and
+then a counterexample with as few triples as possible. Call
+the missing triples holes, put $d=\binom n3-h$ and write $d_v$
+for their number at a point $v$. Necessarily
+\[
+                              d+3m\le D_n. \tag{1}
+\]
+\heading{Active points}
+A point is active if it occurs in a tetrahedron. Let $a$ be
+the number of active points and $b=n-a$. For each present triple
+$f$ let $c_f$ be the number of tetrahedra through $f$.
+Then $c_f\ne1$, since deleting the other three faces of a unique
+tetrahedron through $f$ would reduce $m$ by at least one.
+Indeed, that tetrahedron extends every remaining packing.
+
+At $v$ take the triples $f$ with $f\cup\{v\}$ a tetrahedron.
+Let $P$ be a maximum packing of those triples with no repeated pair,
+and $p_v=|P|$. Delete $v$ and the triples of $P$. The
+$p_v$ tetrahedra extend any packing in the remaining family.
+The preceding order holds, starting with~\cite[Theorem 1]{squares}.
+Hence
+\[
+ h-\left(\db{n-1}2-d_v\right)-p_v\le T_{n-1}+3(m-p_v),
+ \quad d_v\le A_n+22-2p_v.
+\]
+At an active point $p_v\ge11$. Otherwise the deletion
+theorem~\cite[Theorem 1]{ten} gives a choice of $P$ such that
+the other triples in the link are covered by at most $2p_v$
+pairs. Delete the triples of $P$ and those formed by adjoining
+$v$ to the chosen pairs. This family still avoids all tetrahedra
+at $v$ and every remaining packing still extends by the same
+$p_v$ tetrahedra. Removing at most $3p_v$ triples has therefore
+given a smaller counterexample.
+
+Mark the inactive points with colour one and the others
+with colour zero. At a point of colour $i$ we have
+\[
+                               d_v\le A_n+22i. \tag{2}
+\]
+As in~\cite[Section 3]{squares}, $a\ge13$. Indeed, if $a\le11$,
+two classes of size at most five cover any active link by at
+most twenty internal pairs. If $a=12$, every active link has
+at most two missing pairs among the other eleven active points,
+since three missing pairs could be put inside one class of a
+$6+5$ split, leaving at most $22$ present internal pairs.
+Thus at most eight triples are missing on the active set.
+An active link has at least $165-8-2\cdot9=139$ triples.
+Grouping these by their sums modulo eleven gives $p_v\ge13$,
+but the $25$ internal pairs suffice. Each such pair cover
+contradicts minimality as above.
+
+
+\newpage
+\sect{3}{The rotational design and sampling weights}
+
+A Steiner quadruple system is a family of four-sets in which
+each triple lies in exactly one member. The admissible orders
+are classical~\cite{hanani}. For the arithmetic here it is
+convenient to give a short description of the system we use
+on twenty-two points.
+
+On $\mathbb Z_{21}\cup\{\infty\}$ take the following four-sets
+and all their translates, fixing $\infty$.
+\[
+\begin{array}{llll}
+(0,7,14,\infty) & (0,1,3,\infty) & (0,4,12,\infty) & (0,5,11,\infty)\\
+(0,1,4,10) & (0,1,15,18) & (0,2,8,14) & (0,2,6,10)\\
+(0,1,7,12) & (0,1,2,17) & (0,1,5,8) & (0,1,6,14)\\
+(0,1,13,19) & (0,1,9,11) & (0,3,8,12) & (0,3,10,13)\\
+(0,2,5,7) & (0,2,4,11) & (0,4,9,14) & \\
+\end{array}
+\]
+The first orbit has length seven and each other orbit length
+twenty-one. There are $385$ different blocks. Counting the
+occurrences of each triple gives one in all $1540$ cases.
+This last check is included in \texttt{twenty\_two} in
+\texttt{ci/identities.py}.
+
+At order $22$, for each tetrahedron $B$, list its four face degrees
+$c_0\ge c_1\ge c_2\ge c_3$. For $N\ge a$ write
+\[
+ Q_N(c_0,\dots,c_{r-1})
+   =\prod_{i=0}^{r-1}\frac{(N-3-c_i-i)_+}{N-4-i}.
+\]
+Write $Q_N^{(r)}$ for the mean over the $\binom4r$ choices of
+$r$ faces in nonincreasing degree order. For $a\ne18$ choose
+\[
+ q=\begin{cases}
+ 16&13\le a\le17,\\
+ 20&19\le a\le20,\\
+ 22&21\le a\le22,
+ \end{cases}
+ \quad N=\max(a,q),\quad D=\sum_{i=0}^3(c_i-1).
+\]
+The other systems are those in~\cite[Section 3]{nineteen}.
+Use the sampling lemma~\cite[Section 2]{seventeen} on $N$
+points after discarding or adding isolated points as needed.
+It gives $m\ge\sum_B w(B)$ for
+\[
+ w(B)=\left[q-3-(q-4)Q_N^{(4)}
+                 +\frac{N-q}{N-4}D\right]^{-1}.
+\]
+For $a=18$ the partial design in~\cite[Section 3]{nineteen}
+gives the same bound on $m$ with
+$w(B)=198/(3060-2538Q_{18}^{(4)}-288Q_{18}^{(3)}-36Q_{18}^{(2)})$.
+
+
+\newpage
+\sect{4}{Residual degrees after sampling}
+
+From order $23$ onwards we refine the packing bound. We give it for
+an arbitrary family $\FF$ of four-sets, with packings as before
+(no repeated triple). Assign the points uniformly to distinct
+positions among $N$ slots, padding with dummy points to a
+bijection. Exactly $q$ slots carry labels of a Steiner quadruple
+system, where $12\le q\le N$. A set in $\FF$ is selected if
+its labels form a block. Write $\mathcal P$ for the selected
+sets and $\mathcal R$ for those members of $\FF$ having no
+common triple with any selection. Call the latter survivors.
+
+Use $(z)_j=z(z-1)\cdots(z-j+1)$. For a fixed $B\in\FF$ we have
+$\Pr(B\in\mathcal P)=p=(q)_3/(N)_4$. Write $\mathbf d(B)$
+for its four face degrees minus one, so $d_i$ counts its
+neighbours through face $i$. For a vector $\mathbf u$ with
+entries sorted in nonincreasing order define
+\[
+ R_M(\mathbf u)=\prod_{i=1}^{|\mathbf u|}
+       \left(1-\frac{u_i}{M-3-i}\right)_+,\qquad z_+=\max(z,0).
+\]
+The usual sampling bound is
+\begin{align}
+  \Pr(B\in\mathcal R)&\ge 1-p/w_0(\mathbf d),\notag\\
+  w_0(\mathbf d)^{-1}
+   &= q-3-(q-4)R_N(\mathbf d)+\frac{N-q}{N-4}\sum_i d_i. \tag{3}
+\end{align}
+Indeed, if all positions of $B$ are labelled but $B$ is
+not selected, an event of probability $(q-4)p$, its four
+completing positions are distinct and outside $B$. Exposing
+their occupants in decreasing order of $d_i$ gives a survival
+probability of at least $R_N(\mathbf d)$. If precisely the
+point opposite face $i$ lacks a label, an event of probability
+$(N-q)p$, the loss probability is $d_i/(N-4)$ conditionally.
+With fewer labels survival is certain.
+
+The improvement comes from the adjacent pairs $B,Z$ in which
+$B$ survives but $Z$ does not. Each such pair reduces one entry
+of the profile of $B$ in the surviving family. We estimate the
+gain in the packing bound from these reductions.
+
+\newpage
+\sect{5}{A directed loss estimate}
+
+Let $B=H\cup\{b\}$, $Z=H\cup\{x\}$ be adjacent members, with
+$H$ their common triple. At $H$ the entry of both profiles is
+the same, say $d$. For $j\in H$ write $d_j(B)$ for the entry
+at the face omitting $j$, and similarly for $Z$. Put
+\[
+ e_j=\mathbf 1_{\{(H\mathbin{\backslash}\{j\})\cup\{b,x\}\in\FF\}},
+ \quad r_j=d_j(B)-e_j,\quad r'_j=d_j(Z)-e_j .
+\]
+These last two numbers count extensions by a point outside
+$B\cup Z$. When $\mathbf r$ is sorted in decreasing order put
+\[
+ S(\mathbf r,u)=r_1+\left(1-\frac{r_1}u\right)_+
+        \left[r_2+\left(1-\frac{r_2}{u-1}\right)_+r_3\right].
+\]
+Write $T_0=S(\mathbf r,N-10)$, $T_1=S(\mathbf r,N-7)$ and
+$T_2=\sum_j r_j$ as functions of $\mathbf r$. Let $g=q-10$,
+or $g=q-8$ for the affine system on $16$ labels. Define
+\begin{align*}
+ \Psi_0(d,\mathbf r)
+ &=\frac{(q-4)g}{(N-4)_2} R_{N-2}(d-1,\mathbf r),\\
+ \Psi_1(d,\mathbf r)
+ &=\frac{(N-q)(q-4)}{(N-4)_3}(N-5-d)_+,\\
+ \Psi_2(d,\mathbf r)
+ &=\frac{(N-q)(q-4)}{(N-4)_3}(N-6-\max_j r_j)_+
+     +\frac{(N-q)_2}{(N-4)_2}.
+\end{align*}
+
+\heading{Lemma}
+\emph{The following joint probability satisfies}
+\[
+ \Pr(B\in\mathcal R,\ Z\notin\mathcal R)
+ \ \ge\ p\sum_{\ell=0}^2\Psi_\ell(d,\mathbf r)T_\ell(\mathbf r'). \tag{4}
+\]
+
+\heading{Proof}
+We count disjoint events. In each, we fix the positions of $B$
+and then choose the position of $x$. Occupants at the remaining
+positions are uniformly sampled without replacement. A successful
+completion of a face of $Z$ is one that gives a member of $\FF$
+at the completing label. It suffices to find one such success
+while avoiding all completions of $B$.
+
+\newpage
+\heading{All positions of $B$ labelled, $B$ not selected}
+This case has probability $(q-4)p$. Let $y_b$ complete $H$
+and $y_j$ complete the face of $B$ omitting $j\in H$.
+Call the $q-8$ labelled positions outside $B$ and these four
+positions ordinary. Place $x$ at an ordinary position. Then
+$Z$ is not selected. Its three completing positions $z_j$
+at faces omitting $j\in H$ are distinct and outside $Z$.
+
+For each fixed $j$, at least $g$ choices for $x$ give an
+ordinary $z_j$. In fact the blocks through the pair
+$H\mathbin{\backslash}\{j\}$ induce a perfect matching of
+the remaining labels. It pairs $b$ with $y_j$, and $j$ with
+$y_b$. At most two ordinary labels are paired with the two
+other exceptional labels. In the affine system on $\mathbb F_2^4$
+the latter are paired with each other. Indeed let $s$ be the
+sum of the four labels of $B$. Each $y_i$ has label $s+i$,
+writing a point also for its label. Thus $y_k+y_l=k+l$
+for the two points $k,l$ of $H$ different from $j$.
+
+Order the three indices by decreasing $r'_j$, breaking ties
+arbitrarily. Count the event that the first successful ordinary
+completion occurs at $z_j$, and that $B$ survives. For each
+of the at least $g$ suitable positions of $x$ expose $z_j$
+first, with success probability $r'_j/(N-5)$. Next expose the
+four $y$ positions. At most $d-1$ remaining occupants would
+be bad for $y_b$ and at most $r_i$ for $y_i$. In decreasing
+order of these upper bounds the probability of avoiding them
+all is at least $R_{N-2}(d-1,\mathbf r)$.
+
+Finally require the earlier ordinary completions to fail.
+There are at least $N-10$ then $N-11$ available occupants
+in the two possible steps. Each earlier index $i$ has at most
+$r'_i$ successes. Skipping any nonordinary earlier position
+only relaxes these conditions. Summing the disjoint events in
+$j$ gives the factor $S(\mathbf r',N-10)$.
+The contribution is therefore at least
+\[
+  p\,\frac{(q-4)g}{(N-4)(N-5)}
+       R_{N-2}(d-1,\mathbf r)T_0(\mathbf r').
+\]
+
+\newpage
+\heading{Only $b$ in $B$ unlabelled}
+The probability is $(N-q)p$. Place $x$ at any of $q-4$
+labelled positions outside $B$ other than $y_b$. The three
+$z_j$ are distinct and outside $B\cup Z$. None equals $y_b$,
+since the matching through $H\mathbin{\backslash}\{j\}$
+pairs $y_b$ with $j$.
+
+Again seek the first success among the $z_j$. Expose $z_j$
+first, with success probability $r'_j/(N-5)$. Require the only
+completing position $y_b$ for $B$ to be good. The probability
+is at least $(N-5-d)_+/(N-6)$ since it forbids at most $d-1$
+occupants. Excluding earlier successes now leaves at least
+$N-7$ and then $N-8$ choices. This gives
+$p\Psi_1(d,\mathbf r)T_1(\mathbf r')$.
+
+\heading{Only $j\in H$ in $B$ unlabelled}
+For each fixed $j$ the case has probability $(N-q)p$.
+In the matching through $H\mathbin{\backslash}\{j\}$ the
+partner of $b$ is $y_j$. Place $x$ in one of the $q-4$
+labelled positions outside $B$ other than $y_j$. Its partner
+$z_j$ is outside $B\cup Z$ and differs from $y_j$.
+Require success at $z_j$, of probability $r'_j/(N-5)$,
+followed by avoidance at $y_j$, of probability at least
+$(N-6-r_j)_+/(N-6)$. Replace each $r_j$ in this last bound
+by their maximum. Summing over the common unlabelled point
+gives the first term of $p\Psi_2(d,\mathbf r)T_2(\mathbf r')$.
+
+\heading{Both $b$ and $j\in H$ unlabelled}
+Require the other two points of $H$ and $x$ to be labelled.
+For each fixed $j$ this has probability
+\[
+            \frac{(q)_3(N-q)_2}{(N)_5}
+          = p\,\frac{(N-q)_2}{N-4}.
+\]
+Now $B$ survives automatically, and the face of $Z$ omitting
+$j$ has one completing position. Its occupant gives a success
+with probability $r'_j/(N-5)$. Summing over $j$ gives the
+remaining term of~(4).\hfill$\square$
+
+\newpage
+\sect{6}{A transfer between adjacent sets}
+
+Let $W$ be nonnegative and symmetric on $\{0,\ldots,N-4\}^4$.
+Let $h(d,\mathbf s)$ be nonnegative, symmetric in its last
+three entries and nonincreasing in every entry, with $d>0$.
+For a positive coordinate $d_i$ of a profile $\mathbf d$,
+put $h_i=h(d_i,\mathbf d_{-i})$, where $\mathbf d_{-i}$ consists
+of the other three entries. Assume
+\[
+             W(\mathbf d-\mathbf e_i)\ge W(\mathbf d)+h_i, \tag{5}
+\]
+where $\mathbf e_i$ is the $i$th unit vector.
+
+For each $d>0$ and each $\ell=0,1,2$ choose a continuous
+piecewise affine function $F_{d,\ell}$ on a compact interval
+containing all values of $T_\ell$. Write
+$F^\star(A)=\max_y(F(y)-Ay)$, obtained by checking its nodes
+including both endpoints. Define
+\[
+ L_i(\mathbf d)=\min_{\mathbf r}
+   \sum_{\ell=0}^2\left[
+       F_{d_i,\ell}(T_\ell(\mathbf r))
+       -F_{d_i,\ell}^{\star}\big(h_i\Psi_\ell(d_i,\mathbf r)\big)
+                   \right]. \tag{6}
+\]
+The minimum ranges over $\mathbf d_{-i}$ with each of its entries
+decreased by zero or one and all resulting entries in $[0,N-5]$.
+
+\heading{Residual packing lemma}
+\emph{If for every profile}
+\[
+       W(\mathbf d)\le w_0(\mathbf d)
+       \left(1+\sum_{i:d_i>0}d_iL_i(\mathbf d)\right), \tag{7}
+\]
+\emph{then $\FF$ has a packing of size at least
+$\sum_{B\in\FF} W(\mathbf d(B))$.}
+
+\heading{Proof}
+Induct on $|\FF|$, the empty case being immediate.
+When $B$ survives, its new weight in $\mathcal R$ increases
+by at least $h_i$ for each lost neighbour through its $i$th
+face. Indeed apply~(5) one decrease at a time. The value
+of $h$ can only increase as entries decrease.
+
+\newpage
+Consider adjacent $B,Z$ as in Section 5 with common face
+$i$ in the indexing of $B$. Divide the expected gain when
+$B$ survives and $Z$ is lost by $p$. By~(4), for each $\ell$
+we can count a term
+\[
+ h_i\Psi_\ell(d,\mathbf r)T_\ell(\mathbf r')
+ \ \ge\ F_{d,\ell}(T_\ell(\mathbf r'))
+      -F_{d,\ell}^\star(h_i\Psi_\ell(d,\mathbf r)).
+\]
+Transfer the first term on the right to $Z$ and retain the
+second, with its minus sign, at $B$. The same operation with
+$B,Z$ reversed sends $F_{d,\ell}(T_\ell(\mathbf r))$ to
+$B$, since the entry $d$ and hence the chosen function are
+common to both. After summing in $\ell$, (6) provides a lower
+bound $L_i(\mathbf d(B))$ on the contribution to $B$ of this
+pair. The bound at $Z$ follows in the same way.
+
+Write $W_B=W(\mathbf d(B))$ and $w_B=w_0(\mathbf d(B))$.
+Summing the gains and applying~(3) to the initial weights gives
+\[
+\begin{aligned}
+ &\mathbb E\left[|\mathcal P|+
+             \sum_{B\in\mathcal R}W(\mathbf d_{\mathcal R}(B))\right]\\
+ &\quad\ge\sum_{B\in\FF}
+    \left[p+\left(1-\frac p{w_B}\right)W_B+
+        p\sum_{i:d_i>0}d_iL_i(\mathbf d(B))\right]
+    \ \ge\ \sum_{B\in\FF}W_B,
+\end{aligned}
+\]
+where the second inequality uses~(7).
+
+If $\mathcal P$ is empty then $\mathcal R=\FF$ and the
+quantity in brackets inside the expectation is exactly the
+target sum. Since $\FF$ is nonempty and $p>0$, there must
+therefore be an outcome with $\mathcal P$ nonempty for which
+the target is attained or exceeded. Apply induction to the
+smaller family $\mathcal R$ and adjoin the selected sets.
+This is a packing since members of $\mathcal P$ share no
+triple with each other or with any survivor.\hfill$\square$
+
+\newpage
+\sect{7}{Integer weights for the residual bound}
+
+Here is the complete rule for the choice of data in
+\texttt{ci/residual.py}. It finds the weights by iteration,
+checking~(5) and~(7) on the final data. No convergence assumption
+is needed. For $n\ge23$, take
+\[
+ q=\begin{cases}
+ 16&13\le a\le18,\\
+ 20&19\le a\le20,\\
+ 22&21\le a\le 24,
+ \end{cases}
+ \quad N=\max(a,q),\qquad K=10^{14}.
+\]
+Start with $W=\lfloor Kw_0\rfloor/K$. Perform the following
+steps six times.
+
+\heading{Marginals}
+For every profile with a distinguished positive coordinate
+start with $19/20$ of the difference
+$W(\mathbf d-\mathbf e_i)-W(\mathbf d)$, rounded down to
+a multiple of $1/K$. Set $h$ to the minimum of these values
+over all coordinatewise smaller or equal arguments, keeping
+the distinguished entry positive. Symmetry allows sorting
+the last three entries.
+
+\heading{Curves}
+For $d,\ell$ take the pairs
+\[
+  \big(T_\ell(u,u,u),\
+   h(d,(u+1,u+1,u+1))\,\Psi_\ell(d,(u,u,u))\big),
+       \qquad 0\le u\le N-5 .
+\]
+Sort lexicographically and keep the first pair at each abscissa.
+Replace the second entries by their running minima. Define
+$F_{d,\ell}$ by starting at zero and using the mean of consecutive
+second entries as slope on the intervening interval. The code
+checks the required range. Evaluating $F^\star$ at the nodes
+uses the fact that the slopes do not increase. In~(6) a
+decrease by at most one can reverse the order only of initially
+equal entries. Thus using just sorted outcomes loses none.
+
+\heading{Weights}
+In increasing lexicographic order of sorted profiles, set the
+new $W$ to the largest multiple of $1/K$ allowed by~(5), (7)
+and $W\le1$. All one-step predecessors have already been assigned
+their new weights. Check the nonnegativity of $h$ and $W$.
+
+\newpage
+\heading{Integer scales}
+Abscissae are stored after multiplication by
+\[
+  D_0=(N-10)_2,\quad D_1=(N-7)_2,\quad D_2=1,
+\]
+respectively. Put $D=(N-4)_8$. The program multiplies
+$\Psi_\ell$ by $D/D_\ell$ and $h$ by $K$, obtaining integers.
+For example $D/D_0=(N-4)_6$ clears the denominator in
+$\Psi_0$. Multiplying ordinates of the curves by $2KD$ then
+gives integral slopes in these units. The factor two accounts
+for averaging. A second computation in \texttt{ci/transfers.py}
+tests~(5) and~(7) on every profile by checking all eight
+possible decreases for~(6) and taking maxima over all nodes.
+
+\sect{8}{Integer certificates}
+
+We apply the scoring rules of~\cite[Sections 5--8]{squares}
+with the values of $n$ and $A_n$ in~(2).
+Set $L=10^{15}\binom{n-3}2$. Each five-set receives $10^{15}$
+per hole it contains. Each tetrahedron $B$ receives
+$\lfloor 3Lw(B)\rfloor$, using the weight from Section 3 for
+$n=22$ and $w(B)=W(\mathbf d(B))$ from Section 7 for $n\ge23$.
+These scores sum to at most $L(d+3m)$, since each hole is in
+$\binom{n-3}2$ five-sets.
+
+Each file gives integers for two kinds of changes of score.
+In \texttt{forms}, subtract each listed positive multiple of
+a local square expansion on six points. Their sums are
+nonnegative by~\cite[Section 5]{squares}. In the expansion at a
+pair the three coefficients for equal, overlapping and disjoint
+extension pairs are $2,n-4,(n-4)(n-5)$. In the expansion at
+an ordered four-set the coefficient for a product of distinct
+extensions is $2(n-5)$.
+
+\newpage
+In \texttt{weights}, add the listed multiples of the incidence
+counts of~\cite[Section 6]{squares}. Omitted coefficients are
+zero. Four types of counts have nonpositive total and require
+nonnegative multipliers. The rules \texttt{mint} and
+\texttt{maxt} compare the minimum and maximum face degrees
+with the numbers of common and possible extensions of a
+tetrahedron. Rule \texttt{bound} counts holes through pairs
+using~(2), with upper bound $(n-4)t+4A_n+44r$ at a pair with $t$
+holes and $r$ marked points. Rule \texttt{spread} uses the
+fact that each pair in a face of degree $c$ is in at most
+$n-3-c$ holes. All other changes have total zero by counting
+the same objects in two ways.
+
+\heading{Ranges}
+Use the ranges of~\cite[Section 7]{squares}, which require
+only~(2), the absence of tetrahedra through marked points and
+the degree restrictions already proved. Thus a present
+triple has degree zero or between two and $a-3$, inclusive.
+For the counts at a tetrahedron there are $n-4$ outside points,
+including at least $b$ with no extension. Every expansion above
+counts incidences in a set of size $n$ and holds independently
+of its order once these conditions are met.
+
+\heading{Minima}
+The checker computes the minima of the adjusted scores on
+points $V_i$, pairs $P_i$ and five-sets $G_i$ with $i$ marks,
+and on uncoloured six-sets $U$. The latter range contains
+$2\,136$ classes, covering all $2^{20}$ masks of holes.
+For triples it takes separate minima $T,Y$ on the two records
+of pair values and extension counts. For tetrahedra the
+corresponding minima $B_*,Z$ concern face degrees and
+the numbers of faces extended at each outside point.
+
+Each tetrahedron gives both records and there are at most
+$\binom n4$ tetrahedra. Hence the total adjusted score is at
+least
+\[
+\begin{aligned}
+ M={}&\sum_i\db a{5-i}\db bi G_i
+       +\sum_i\db a{1-i}\db bi V_i
+       +\sum_i\db a{2-i}\db bi P_i\\
+ &+\db n3(T+Y)+\db n4\min(0,B_*+Z)+\db n6 U .
+\end{aligned}
+\]
+The sums run over possible mark counts. Different minimisers
+of the two records of one object still provide a lower bound.
+
+
+\newpage
+\heading{Results}
+Write $L_n=10^{15}\binom{n-3}2$. For each order
+the following table gives the least excess over the target
+$D_n L_n$ and the active count $a_*$ at which it occurs.
+The minimum is taken over every integer $a$ from $13$ through
+$n$. Only the target column has a factor of $10^{15}$ removed.
+\begin{center}
+\begin{tabular}{@{}rrrrr@{}}
+\toprule
+$n$ & Cases & $D_n L_n/10^{15}$ & $a_*$ & $\min_a(M-D_n L_n)$\\
+\midrule
+$22$&$10$&$108\,756$&$21$&$20\,506\,961\,804\,366\,652$\\
+$23$&$11$&$139\,460$&$13$&$386\,760\,191\,577\,461$\\
+$24$&$12$&$176\,190$&$24$&$69\,265\,610\,015\,896\,032$\\
+\bottomrule
+\end{tabular}
+\end{center}
+The full list of exact integer bounds for the 33 cases is in
+\texttt{counts.txt}. In every case $L_n(d+3m)\ge M>D_n L_n$,
+contrary to~(1). Since the argument used only the preceding
+order, this proves the theorem by induction.\hfill$\square$
+
+\heading{Reproduction}
+At the root of the repository run
+\begin{center}
+\begin{tabular}{@{}l@{}}
+\texttt{python3 -B -O ci/check.py}\\
+\texttt{python3 -B -O ci/transfers.py}\\
+\texttt{python3 -B -O ci/identities.py}\\
+\texttt{python3 -B -O ci/negative.py}
+\end{tabular}
+\end{center}
+
+\newpage
+\sect{9}{Verification and dependencies}
+
+We used linear programming and eigenvectors of local moment
+matrices to find the coefficients. The first command checks
+the degree increments, indices and signs, computes all minima
+and reproduces the table using only integer and rational
+arithmetic. The second checks the residual inequalities by
+direct maximization over all nodes. The third checks the
+designs and tests the counts and squares on examples. The
+fourth tests eighteen corrupted inputs per certificate.
+
+The argument uses the earlier twenty-one-point theorem and
+score identities, the theorem on deleting ten triples,
+and the two sampling estimates for the first order, with
+their respective dependencies. The link reduction comes
+from work by Davis and contributors~\cite{dav}. The new
+calculations cover the increments, the quadruple system
+on twenty-two points, the residual sampling weights and
+the 33 certificates.
+
+\heading{Acknowledgements}
+Javi Lopez directed the work and used OpenAI Codex extensively
+in research, proof development, coding, testing and writing.
+
+\begingroup\small
+\begin{thebibliography}{7}
+\setlength{\itemsep}{4pt}
+\bibitem{dav} C. Davis and contributors.
+\href{https://github.com/1337isnot1337/solved-conjectures/blob/9a18b679ae4035ffba65a6470a998b47b4fe9e46/research/erdos-719-clique-decomposition/LINK-REDUCTION.md}{A link reduction and necessary conditions for Erdős--Sauer}, 12 December 2026.
+\bibitem{er} P. Erdős.
+\href{https://users.renyi.hu/~p_erdos/1981-16.pdf\#page=8}{On the combinatorial problems which I would most like to see solved}.
+Combinatorica \textbf{1} (1981), 25--42, Section IV.3.
+\bibitem{hanani} H. Hanani. \href{https://doi.org/10.4153/CJM-1960-013-3}{On quadruple systems}. Canadian Journal of Mathematics \textbf{12} (1960), 145--157.
+\bibitem{nineteen} J. Lopez. \href{https://github.com/Javilop/erdos-719-nineteen-vertices/blob/b9c26cf31c2e40dca69eea3b9721cdb42f305949/paper.pdf}{Packing tetrahedra on nineteen vertices}, 19 December 2026.
+\bibitem{seventeen} J. Lopez. \href{https://github.com/Javilop/erdos-719-seventeen-vertices/blob/ed187f2bf4c99ca72d9026d00aef84598599d596/paper.pdf}{Packing tetrahedra on seventeen vertices}, 19 December 2026.
+\bibitem{ten} J. Lopez. \href{https://github.com/Javilop/erdos-719-twenty-one/blob/dcefb839b33b163effcc9dcff3b4b9c95b03f050/paper.pdf}{Ten triples after deletion and twenty-one four-sets}, 18 December 2026.
+\bibitem{squares} J. Lopez. \href{https://github.com/Javilop/erdos-719-local-squares/blob/ae903cc0c1006bc786fc98ef393266d6b2e6dfc5/paper.pdf}{Local squares and tetrahedron packings}, 19 December 2026.
+\end{thebibliography}
+\endgroup
+\end{document}

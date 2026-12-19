@@ -1,0 +1,31 @@
+name: Check the residual packing bound and finite certificates
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+
+jobs:
+  count:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: File digests and integer certificates
+        run: |
+          set -euo pipefail
+          mkdir results
+          git rev-parse HEAD | tee results/revision.txt
+          sha256sum --check SHA256SUMS | tee results/hashes.txt
+          python3 -B -O ci/check.py | tee results/counts.txt
+          diff -u counts.txt results/counts.txt
+          python3 -B -O ci/transfers.py | tee results/transfers.txt
+          python3 -B -O ci/identities.py | tee results/identities.txt
+          python3 -B -O ci/negative.py | tee results/negative.txt
+          { echo '### Finite arithmetic'; echo '~~~text'; cat results/counts.txt results/transfers.txt results/identities.txt results/negative.txt; echo '~~~'; } >> "$GITHUB_STEP_SUMMARY"
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: arithmetic
+          path: results
+          if-no-files-found: error
